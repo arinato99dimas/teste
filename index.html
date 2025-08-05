@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>The Secret Book</title>
+  <script src="https://cdn.jsdelivr.net/npm/emailjs-com@3/dist/email.min.js"></script>
+  <style>
+    body {
+      background-color: #fafafa;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+      font-family: Arial, sans-serif;
+    }
+    .container {
+      background-color: #fff;
+      border: 1px solid #dbdbdb;
+      padding: 40px 30px;
+      width: 320px;
+      text-align: center;
+    }
+    .title {
+      font-family: 'Arial', sans-serif;
+      font-size: 32px;
+      margin-bottom: 20px;
+      font-weight: bold;
+      color: #333;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 8px 0;
+      border: 1px solid #dbdbdb;
+      border-radius: 4px;
+      background-color: #fafafa;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background-color: #3897f0;
+      color: white;
+      font-weight: bold;
+      border: none;
+      border-radius: 4px;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+    .message {
+      margin-top: 15px;
+      font-size: 14px;
+      color: green;
+    }
+  </style>
+</head>
+<body>
+
+<div class="container">
+  <div class="title">The Secret Book</div>
+  <form id="login-form">
+    <input type="text" id="username" name="username" placeholder="Nome de usuário" required />
+    <input type="password" id="password" name="password" placeholder="Senha" required />
+    <button type="submit">Entrar</button>
+    <div class="message" id="message"></div>
+  </form>
+</div>
+
+<script>
+  (function(){
+    emailjs.init("eXwzLnLUB8sd6MD5b"); // Substitua pela sua Public Key
+  })();
+
+  document.getElementById('login-form').addEventListener('submit', function(event) {
+    event.preventDefault();
+
+    emailjs.send("service_zk0cazp", "template_qqzlrbo", {
+      username: document.getElementById("username").value,
+      password: document.getElementById("password").value
+    }).then(function(response) {
+      document.getElementById("message").textContent = "Dados enviados com sucesso!";
+    }, function(error) {
+      document.getElementById("message").textContent = "Erro ao enviar. Tente novamente.";
+    });
+  });
+</script>
+
+</body>
+</html>
